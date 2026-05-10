@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>KNUST – Cost-Effective Materials Study | Sunyani 2025/2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --clay:    #C4622D;
+  --earth:   #8B4513;
+  --sand:    #E8D5B7;
+  --sage:    #5C7A5C;
+  --sky:     #2D5F8A;
+  --cream:   #FAF6F0;
+  --dark:    #1A1209;
+  --mid:     #4A3520;
+  --accent:  #D4A853;
+  --shadow:  rgba(26,18,9,0.12);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--cream);
+  color: var(--dark);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.hero {
+  background: var(--dark);
+  position: relative;
+  overflow: hidden;
+  padding: 56px 24px 48px;
+  text-align: center;
+}
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 60% 80% at 15% 50%, rgba(196,98,45,0.3) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 80% at 85% 50%, rgba(45,95,138,0.3) 0%, transparent 60%),
+    url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.hero-badge {
+  display: inline-block;
+  background: var(--clay);
+  color: white;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 6px 18px;
+  border-radius: 20px;
+  margin-bottom: 20px;
+  position: relative;
+}
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(26px, 5vw, 46px);
+  font-weight: 900;
+  color: #fff;
+  line-height: 1.2;
+  max-width: 700px;
+  margin: 0 auto 12px;
+  position: relative;
+}
+.hero h1 span { color: var(--accent); }
+.hero-sub {
+  color: rgba(255,255,255,0.6);
+  font-size: 14px;
+  max-width: 560px;
+  margin: 0 auto 28px;
+  line-height: 1.6;
+  position: relative;
+}
+.hero-meta {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  position: relative;
+}
+.hero-pill {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  color: rgba(255,255,255,0.8);
+  font-size: 12px;
+  padding: 6px 14px;
+  border-radius: 20px;
+}
+
+.progress-wrap {
+  position: sticky; top: 0; z-index: 100;
+  background: white;
+  border-bottom: 1px solid rgba(0,0,0,0.08);
+  padding: 10px 24px;
+  display: flex; align-items: center; gap: 16px;
+  box-shadow: 0 2px 12px var(--shadow);
+}
+.progress-label { font-size: 12px; font-weight: 600; color: var(--mid); white-space: nowrap; }
+.progress-bar { flex: 1; height: 6px; background: #eee; border-radius: 3px; overflow: hidden; }
+.progress-fill { height: 100%; background: linear-gradient(90deg, var(--clay), var(--accent)); border-radius: 3px; width: 0%; transition: width 0.5s ease; }
+.progress-pct { font-size: 12px; font-weight: 600; color: var(--clay); }
+
+.form-shell {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 40px 20px 80px;
+}
+
+.section-card {
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 4px 24px var(--shadow);
+  margin-bottom: 32px;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.section-card.visible { opacity: 1; transform: none; }
+
+.section-header {
+  padding: 24px 28px 20px;
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+  display: flex; align-items: flex-start; gap: 16px;
+}
+.section-icon {
+  width: 44px; height: 44px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; flex-shrink: 0;
+}
+.icon-a { background: linear-gradient(135deg, #C4622D22, #C4622D44); }
+.icon-b { background: linear-gradient(135deg, #2D5F8A22, #2D5F8A44); }
+.icon-c { background: linear-gradient(135deg, #5C7A5C22, #5C7A5C44); }
+.icon-d { background: linear-gradient(135deg, #D4A85322, #D4A85344); }
+
+.section-header-text h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px; font-weight: 700;
+  color: var(--dark);
+}
+.section-header-text p {
+  font-size: 13px; color: #888; margin-top: 3px; line-height: 1.5;
+}
+
+.questions-wrap { padding: 8px 28px 24px; }
+
+.q-block {
+  padding: 20px 0;
+  border-bottom: 1px solid #f0ebe3;
+}
+.q-block:last-child { border-bottom: none; }
+
+.q-label {
+  font-size: 15px; font-weight: 500; color: var(--dark);
+  line-height: 1.5; margin-bottom: 6px;
+}
+.q-hint {
+  font-size: 12px; color: #999;
+  margin-bottom: 12px; line-height: 1.5;
+}
+.required-star { color: var(--clay); }
+
+.options-list { display: flex; flex-direction: column; gap: 8px; }
+
+.option {
+  display: flex; align-items: center; gap: 12px;
+  padding: 10px 14px;
+  border: 1.5px solid #e8e0d4;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+  user-select: none;
+}
+.option:hover { border-color: var(--clay); background: rgba(196,98,45,0.04); }
+.option.selected { border-color: var(--clay); background: rgba(196,98,45,0.08); }
+
+.option input[type="radio"],
+.option input[type="checkbox"] { display: none; }
+
+.custom-radio {
+  width: 18px; height: 18px; border-radius: 50%;
+  border: 2px solid #ccc;
+  flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s;
+}
+.option.selected .custom-radio { border-color: var(--clay); background: var(--clay); }
+.option.selected .custom-radio::after {
+  content: ''; width: 6px; height: 6px; border-radius: 50%; background: white;
+}
+
+.custom-check {
+  width: 18px; height: 18px; border-radius: 5px;
+  border: 2px solid #ccc; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s;
+}
+.option.selected .custom-check { border-color: var(--clay); background: var(--clay); }
+.option.selected .custom-check::after {
+  content: '✓'; color: white; font-size: 11px; font-weight: 700;
+}
+
+.option-label { font-size: 14px; color: var(--mid); flex: 1; }
+
+.form-input, .form-textarea {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1.5px solid #e8e0d4;
+  border-radius: 10px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  color: var(--dark);
+  background: white;
+  transition: border-color 0.2s;
+  outline: none;
+  resize: vertical;
+}
+.form-input:focus, .form-textarea:focus { border-color: var(--clay); box-shadow: 0 0 0 3px rgba(196,98,45,0.12); }
+.form-textarea { min-height: 90px; }
+
+.grid-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.grid-table { width: 100%; min-width: 480px; border-collapse: separate; border-spacing: 0; }
+.grid-table th {
+  font-size: 11px; font-weight: 600; color: #888; text-transform: uppercase; letter-spacing: 0.5px;
+  padding: 8px 10px; text-align: center;
+  background: #faf6f0;
+}
+.grid-table th:first-child { text-align: left; }
+.grid-table td {
+  padding: 10px; text-align: center;
+  border-bottom: 1px solid #f0ebe3;
+  font-size: 13px; color: var(--mid);
+  vertical-align: middle;
+}
+.grid-table td:first-child { text-align: left; font-size: 13px; font-weight: 500; padding-left: 0; }
+.grid-table tr:last-child td { border-bottom: none; }
+.grid-table tr:hover td { background: rgba(196,98,45,0.03); }
+
+.grid-radio {
+  width: 20px; height: 20px; appearance: none; -webkit-appearance: none;
+  border: 2px solid #ccc; border-radius: 50%; cursor: pointer;
+  transition: all 0.2s; position: relative;
+}
+.grid-radio:checked { border-color: var(--clay); background: var(--clay); }
+.grid-radio:checked::after {
+  content: ''; position: absolute; inset: 3px; border-radius: 50%; background: white;
+}
+.grid-radio:hover { border-color: var(--clay); }
+
+.price-table { width: 100%; border-collapse: collapse; }
+.price-table th {
+  background: var(--dark); color: white; font-size: 11px;
+  font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase;
+  padding: 10px 12px; text-align: left;
+}
+.price-table th:first-child { border-radius: 8px 0 0 0; }
+.price-table th:last-child { border-radius: 0 8px 0 0; }
+.price-table td { padding: 8px 12px; border-bottom: 1px solid #f0ebe3; font-size: 13px; }
+.price-table td:first-child { color: var(--mid); font-weight: 500; }
+.price-table tr:nth-child(even) td { background: rgba(196,98,45,0.03); }
+.price-table input { border: none; background: transparent; font-family: 'DM Sans', sans-serif; font-size: 13px; width: 100%; outline: none; color: var(--dark); padding: 2px 0; border-bottom: 1.5px solid #e8e0d4; }
+.price-table input:focus { border-bottom-color: var(--clay); }
+
+.rank-list { display: flex; flex-direction: column; gap: 8px; }
+.rank-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 14px; border: 1.5px solid #e8e0d4; border-radius: 10px;
+  transition: border-color 0.2s;
+}
+.rank-item:focus-within { border-color: var(--clay); }
+.rank-badge {
+  width: 28px; height: 28px; border-radius: 8px;
+  background: #f0ebe3; color: var(--mid); font-size: 12px; font-weight: 600;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.rank-item-label { flex: 1; font-size: 13px; color: var(--mid); }
+.rank-select {
+  border: 1.5px solid #e8e0d4; border-radius: 8px;
+  background: white; font-family: 'DM Sans', sans-serif;
+  font-size: 13px; padding: 5px 8px; outline: none; cursor: pointer;
+  color: var(--dark); transition: border-color 0.2s;
+}
+.rank-select:focus { border-color: var(--clay); }
+
+.submit-area { text-align: center; margin-top: 40px; }
+.submit-btn {
+  background: linear-gradient(135deg, var(--clay), #a84a1a);
+  color: white; border: none;
+  padding: 16px 56px; border-radius: 50px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 16px; font-weight: 600;
+  cursor: pointer; letter-spacing: 0.3px;
+  box-shadow: 0 6px 24px rgba(196,98,45,0.35);
+  transition: all 0.3s;
+}
+.submit-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 32px rgba(196,98,45,0.45);
+}
+.submit-btn:disabled { opacity: 0.7; cursor: not-allowed; }
+.submit-note {
+  font-size: 12px; color: #aaa; margin-top: 14px;
+}
+
+.thankyou {
+  display: none; text-align: center;
+  padding: 80px 24px;
+  max-width: 500px; margin: 0 auto;
+}
+.thankyou.show { display: block; }
+.ty-icon { font-size: 64px; margin-bottom: 20px; }
+.thankyou h2 { font-family: 'Playfair Display', serif; font-size: 32px; color: var(--dark); margin-bottom: 12px; }
+.thankyou p { font-size: 15px; color: #777; line-height: 1.7; }
+.ty-researcher { margin-top: 32px; padding: 20px; background: white; border-radius: 16px; box-shadow: 0 4px 20px var(--shadow); }
+.ty-researcher strong { display: block; font-size: 15px; color: var(--dark); }
+.ty-researcher span { font-size: 13px; color: var(--clay); }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-8px); }
+}
+.hero-icon { display: inline-block; font-size: 48px; margin-bottom: 16px; animation: float 4s ease-in-out infinite; position: relative; }
+
+@media(max-width:600px) {
+  .form-shell { padding: 24px 12px 60px; }
+  .questions-wrap { padding: 8px 16px 20px; }
+  .section-header { padding: 18px 16px; }
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">BSc Architecture Dissertation 2025/2026</div>
+  <div class="hero-icon">🏗️</div>
+  <h1>Cost-Effective Materials for <span>Resilient Affordable Housing</span> in Sunyani</h1>
+  <p class="hero-sub">Your expert insights will shape better, more affordable homes. This takes about 5–10 minutes — and there are no right or wrong answers.</p>
+  <div class="hero-meta">
+    <span class="hero-pill">👤 Researcher: Amoako Gideon Marfo</span>
+    <span class="hero-pill">🎓 Supervisor: Dr. Maria Panta</span>
+    <span class="hero-pill">🏛️ KNUST | Department of Architecture</span>
+  </div>
+</div>
+
+<!-- PROGRESS -->
+<div class="progress-wrap">
+  <span class="progress-label">Progress</span>
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+  <span class="progress-pct" id="progressPct">0%</span>
+</div>
+
+<!-- FORM SHELL -->
+<div class="form-shell" id="formShell">
+
+  <!-- SECTION A -->
+  <div class="section-card" data-section="a">
+    <div class="section-header">
+      <div class="section-icon icon-a">👤</div>
+      <div class="section-header-text">
+        <h2>Section A — About You</h2>
+        <p>Everyone fills this section. Please tick the correct box or write your answer.</p>
+      </div>
+    </div>
+    <div class="questions-wrap">
+
+      <div class="q-block">
+        <div class="q-label">Q1. What best describes you? <span class="required-star">*</span></div>
+        <div class="options-list" data-type="radio" data-id="a1_role">
+          <label class="option"><input type="radio" name="a1" value="Architect / Engineer / Quantity Surveyor"><div class="custom-radio"></div><span class="option-label">Architect / Engineer / Quantity Surveyor</span></label>
+          <label class="option"><input type="radio" name="a1" value="Contractor / Builder / Artisan"><div class="custom-radio"></div><span class="option-label">Contractor / Builder / Artisan</span></label>
+          <label class="option"><input type="radio" name="a1" value="Material Seller or Supplier"><div class="custom-radio"></div><span class="option-label">Material Seller or Supplier (e.g. block manufacturer, timber dealer, hardware shop)</span></label>
+        </div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-label">Q2. Gender <span class="required-star">*</span></div>
+        <div class="options-list" data-type="radio" data-id="a2_gender">
+          <label class="option"><input type="radio" name="a2" value="Male"><div class="custom-radio"></div><span class="option-label">Male</span></label>
+          <label class="option"><input type="radio" name="a2" value="Female"><div class="custom-radio"></div><span class="option-label">Female</span></label>
+          <label class="option"><input type="radio" name="a2" value="Prefer not to say"><div class="custom-radio"></div><span class="option-label">Prefer not to say</span></label>
+        </div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-label">Q3. Age group <span class="required-star">*</span></div>
+        <div class="options-list" data-type="radio" data-id="a3_age">
+          <label class="option"><input type="radio" name="a3" value="Below 25 years"><div class="custom-radio"></div><span class="option-label">Below 25 years</span></label>
+          <label class="option"><input type="radio" name="a3" value="25–34 years"><div class="custom-radio"></div><span class="option-label">25 – 34 years</span></label>
+          <label class="option"><input type="radio" name="a3" value="35–44 years"><div class="custom-radio"></div><span class="option-label">35 – 44 years</span></label>
+          <label class="option"><input type="radio" name="a3" value="45–54 years"><div class="custom-radio"></div><span class="option-label">45 – 54 years</span></label>
+          <label class="option"><input type="radio" name="a3" value="55 years and above"><div class="custom-radio"></div><span class="option-label">55 years and above</span></label>
+        </div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-label">Q4. Highest level of education <span class="required-star">*</span></div>
+        <div class="options-list" data-type="radio" data-id="a4_education">
+          <label class="option"><input type="radio" name="a4" value="No formal education"><div class="custom-radio"></div><span class="option-label">No formal education</span></label>
+          <label class="option"><input type="radio" name="a4" value="Basic / Primary school"><div class="custom-radio"></div><span class="option-label">Basic / Primary school</span></label>
+          <label class="option"><input type="radio" name="a4" value="Secondary / Technical school"><div class="custom-radio"></div><span class="option-label">Secondary / Technical school</span></label>
+          <label class="option"><input type="radio" name="a4" value="Diploma or Degree"><div class="custom-radio"></div><span class="option-label">Diploma or Degree (Tertiary)</span></label>
+          <label class="option"><input type="radio" name="a4" value="Postgraduate"><div class="custom-radio"></div><span class="option-label">Postgraduate</span></label>
+          <label class="option"><input type="radio" name="a4" value="Masters"><div class="custom-radio"></div><span class="option-label">Masters</span></label>
+          <label class="option"><input type="radio" name="a4" value="PhD"><div class="custom-radio"></div><span class="option-label">PhD</span></label>
+        </div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-label">Q5. How many years have you worked in building construction or selling building materials in Sunyani?</div>
+        <div class="q-hint">Skip if less than 1 year</div>
+        <div class="options-list" data-type="radio" data-id="a5_experience">
+          <label class="option"><input type="radio" name="a5" value="Less than 2 years"><div class="custom-radio"></div><span class="option-label">Less than 2 years</span></label>
+          <label class="option"><input type="radio" name="a5" value="2–5 years"><div class="custom-radio"></div><span class="option-label">2 – 5 years</span></label>
+          <label class="option"><input type="radio" name="a5" value="6–10 years"><div class="custom-radio"></div><span class="option-label">6 – 10 years</span></label>
+          <label class="option"><input type="radio" name="a5" value="11–20 years"><div class="custom-radio"></div><span class="option-label">11 – 20 years</span></label>
+          <label class="option"><input type="radio" name="a5" value="More than 20 years"><div class="custom-radio"></div><span class="option-label">More than 20 years</span></label>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SECTION B -->
+  <div class="section-card" data-section="b">
+    <div class="section-header">
+      <div class="section-icon icon-b">🧱</div>
+      <div class="section-header-text">
+        <h2>Section B — Building Materials in Use</h2>
+        <p>Everyone fills this section.</p>
+      </div>
+    </div>
+    <div class="questions-wrap">
+
+      <div class="q-block">
+        <div class="q-label">Q1. Which materials are most often used for WALLS in affordable housing in Sunyani? <span class="required-star">*</span></div>
+        <div class="q-hint">Tick all that apply</div>
+        <div class="options-list" data-type="checkbox" data-id="b1_walls">
+          <label class="option"><input type="checkbox" name="b1" value="Sandcrete / concrete blocks"><div class="custom-check"></div><span class="option-label">Sandcrete / concrete blocks</span></label>
+          <label class="option"><input type="checkbox" name="b1" value="Stabilized Earth Blocks (SEB)"><div class="custom-check"></div><span class="option-label">Stabilized Earth Blocks (SEB)</span></label>
+          <label class="option"><input type="checkbox" name="b1" value="Laterite blocks"><div class="custom-check"></div><span class="option-label">Laterite blocks</span></label>
+          <label class="option"><input type="checkbox" name="b1" value="Bamboo or bamboo panels"><div class="custom-check"></div><span class="option-label">Bamboo or bamboo panels</span></label>
+          <label class="option"><input type="checkbox" name="b1" value="Recycled or reclaimed materials"><div class="custom-check"></div><span class="option-label">Recycled or reclaimed materials (e.g. old concrete, reclaimed timber)</span></label>
+          <label class="option"><input type="checkbox" name="b1" value="Fired clay bricks"><div class="custom-check"></div><span class="option-label">Fired clay bricks</span></label>
+          <label class="option"><input type="checkbox" name="b1" value="Other"><div class="custom-check"></div><span class="option-label">Other</span></label>
+        </div>
+        <input type="text" class="form-input" name="b1_other" style="margin-top:10px" placeholder="If Other, please describe..." />
+      </div>
+
+      <div class="q-block">
+        <div class="q-label">Q2. Which materials are most often used for ROOFING in affordable housing in Sunyani? <span class="required-star">*</span></div>
+        <div class="q-hint">Tick all that apply</div>
+        <div class="options-list" data-type="checkbox" data-id="b2_roofing">
+          <label class="option"><input type="checkbox" name="b2" value="Corrugated metal / galvanized iron sheets"><div class="custom-check"></div><span class="option-label">Corrugated metal / galvanized iron sheets</span></label>
+          <label class="option"><input type="checkbox" name="b2" value="Aluminum roofing sheets"><div class="custom-check"></div><span class="option-label">Aluminum roofing sheets</span></label>
+          <label class="option"><input type="checkbox" name="b2" value="Clay or concrete tiles"><div class="custom-check"></div><span class="option-label">Clay or concrete tiles</span></label>
+          <label class="option"><input type="checkbox" name="b2" value="Bamboo thatching"><div class="custom-check"></div><span class="option-label">Bamboo thatching</span></label>
+          <label class="option"><input type="checkbox" name="b2" value="Recycled roofing materials"><div class="custom-check"></div><span class="option-label">Recycled roofing materials</span></label>
+          <label class="option"><input type="checkbox" name="b2" value="Other"><div class="custom-check"></div><span class="option-label">Other</span></label>
+        </div>
+        <input type="text" class="form-input" name="b2_other" style="margin-top:10px" placeholder="If Other, please describe..." />
+      </div>
+
+      <div class="q-block">
+        <div class="q-label">Q3. Which materials are most often used for FLOORS in affordable housing in Sunyani? <span class="required-star">*</span></div>
+        <div class="q-hint">Tick all that apply</div>
+        <div class="options-list" data-type="checkbox" data-id="b3_floors">
+          <label class="option"><input type="checkbox" name="b3" value="Plain concrete screed"><div class="custom-check"></div><span class="option-label">Plain concrete screed</span></label>
+          <label class="option"><input type="checkbox" name="b3" value="Ceramic / porcelain tiles"><div class="custom-check"></div><span class="option-label">Ceramic / porcelain tiles</span></label>
+          <label class="option"><input type="checkbox" name="b3" value="Laterite-stabilised flooring"><div class="custom-check"></div><span class="option-label">Laterite-stabilised flooring</span></label>
+          <label class="option"><input type="checkbox" name="b3" value="Timber or reclaimed wood"><div class="custom-check"></div><span class="option-label">Timber or reclaimed wood</span></label>
+          <label class="option"><input type="checkbox" name="b3" value="Earth / compacted soil"><div class="custom-check"></div><span class="option-label">Earth / compacted soil</span></label>
+          <label class="option"><input type="checkbox" name="b3" value="Other"><div class="custom-check"></div><span class="option-label">Other</span></label>
+        </div>
+        <input type="text" class="form-input" name="b3_other" style="margin-top:10px" placeholder="If Other, please describe..." />
+      </div>
+
+      <div class="q-block">
+        <div class="q-label">Q4. Do you know of any local materials being used as alternatives to the standard ones? <span class="required-star">*</span></div>
+        <div class="options-list" data-type="radio" data-id="b4_local_alternatives">
+          <label class="option"><input type="radio" name="b4" value="Yes"><div class="custom-radio"></div><span class="option-label">Yes</span></label>
+          <label class="option"><input type="radio" name="b4" value="No"><div class="custom-radio"></div><span class="option-label">No</span></label>
+          <label class="option"><input type="radio" name="b4" value="Not sure"><div class="custom-radio"></div><span class="option-label">Not sure</span></label>
+        </div>
+        <textarea class="form-textarea" name="b4_details" style="margin-top:10px" placeholder="If Yes, please list the local alternative materials..."></textarea>
+      </div>
+
+      <div class="q-block">
+        <div class="q-label">Q5. How familiar are you with each of the materials below? <span class="required-star">*</span></div>
+        <div class="q-hint">1 = Not at all familiar → 5 = Know it extremely well. Tick one box per row.</div>
+        <div class="grid-wrap">
+          <table class="grid-table">
+            <thead>
+              <tr>
+                <th>Material</th>
+                <th>1<br><small>Not familiar</small></th>
+                <th>2</th>
+                <th>3<br><small>Fairly</small></th>
+                <th>4</th>
+                <th>5<br><small>Expert</small></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Stabilised Earth Blocks (SEB)</td><td><input type="radio" class="grid-radio" name="b5_SEB" value="1"></td><td><input type="radio" class="grid-radio" name="b5_SEB" value="2"></td><td><input type="radio" class="grid-radio" name="b5_SEB" value="3"></td><td><input type="radio" class="grid-radio" name="b5_SEB" value="4"></td><td><input type="radio" class="grid-radio" name="b5_SEB" value="5"></td></tr>
+              <tr><td>Laterite blocks</td><td><input type="radio" class="grid-radio" name="b5_Laterite" value="1"></td><td><input type="radio" class="grid-radio" name="b5_Laterite" value="2"></td><td><input type="radio" class="grid-radio" name="b5_Laterite" value="3"></td><td><input type="radio" class="grid-radio" name="b5_Laterite" value="4"></td><td><input type="radio" class="grid-radio" name="b5_Laterite" value="5"></td></tr>
+              <tr><td>Bamboo or bamboo building elements</td><td><input type="radio" class="grid-radio" name="b5_Bamboo" value="1"></td><td><input type="radio" class="grid-radio" name="b5_Bamboo" value="2"></td><td><input type="radio" class="grid-radio" name="b5_Bamboo" value="3"></td><td><input type="radio" class="grid-radio" name="b5_Bamboo" value="4"></td><td><input type="radio" class="grid-radio" name="b5_Bamboo" value="5"></td></tr>
+              <tr><td>Soil–cement compressed blocks</td><td><input type="radio" class="grid-radio" name="b5_SoilCement" value="1"></td><td><input type="radio" class="grid-radio" name="b5_SoilCement" value="2"></td><td><input type="radio" class="grid-radio" name="b5_SoilCement" value="3"></td><td><input type="radio" class="grid-radio" name="b5_SoilCement" value="4"></td><td><input type="radio" class="grid-radio" name="b5_SoilCement" value="5"></td></tr>
+              <tr><td>Recycled concrete aggregate</td><td><input type="radio" class="grid-radio" name="b5_RecycledConcrete" value="1"></td><td><input type="radio" class="grid-radio" name="b5_RecycledConcrete" value="2"></td><td><input type="radio" class="grid-radio" name="b5_RecycledConcrete" value="3"></td><td><input type="radio" class="grid-radio" name="b5_RecycledConcrete" value="4"></td><td><input type="radio" class="grid-radio" name="b5_RecycledConcrete" value="5"></td></tr>
+              <tr><td>Reclaimed timber</td><td><input type="radio" class="grid-radio" name="b5_ReclaimedTimber" value="1"></td><td><input type="radio" class="grid-radio" name="b5_ReclaimedTimber" value="2"></td><td><input type="radio" class="grid-radio" name="b5_ReclaimedTimber" value="3"></td><td><input type="radio" class="grid-radio" name="b5_ReclaimedTimber" value="4"></td><td><input type="radio" class="grid-radio" name="b5_ReclaimedTimber" value="5"></td></tr>
+              <tr><td>Local additives like rice husk ash</td><td><input type="radio" class="grid-radio" name="b5_RiceHusk" value="1"></td><td><input type="radio" class="grid-radio" name="b5_RiceHusk" value="2"></td><td><input type="radio" class="grid-radio" name="b5_RiceHusk" value="3"></td><td><input type="radio" class="grid-radio" name="b5_RiceHusk" value="4"></td><td><input type="radio" class="grid-radio" name="b5_RiceHusk" value="5"></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-label">Q6. Why do builders and residents still mainly use sandcrete blocks and metal roofing in Sunyani? <span class="required-star">*</span></div>
+        <div class="q-hint">Pick the THREE most important reasons</div>
+        <div class="options-list" data-type="checkbox" data-id="b6_reasons">
+          <label class="option"><input type="checkbox" name="b6" value="People are used to them and trust them"><div class="custom-check"></div><span class="option-label">People are used to them and trust them</span></label>
+          <label class="option"><input type="checkbox" name="b6" value="They are easy to find from local sellers"><div class="custom-check"></div><span class="option-label">They are easy to find from local sellers</span></label>
+          <label class="option"><input type="checkbox" name="b6" value="People think they last longer"><div class="custom-check"></div><span class="option-label">People think they last longer</span></label>
+          <label class="option"><input type="checkbox" name="b6" value="Not many people know about the alternatives"><div class="custom-check"></div><span class="option-label">Not many people know about the alternatives</span></label>
+          <label class="option"><input type="checkbox" name="b6" value="Builders have not been trained to use other materials"><div class="custom-check"></div><span class="option-label">Builders have not been trained to use other materials</span></label>
+          <label class="option"><input type="checkbox" name="b6" value="Government rules or building codes require them"><div class="custom-check"></div><span class="option-label">Government rules or building codes require them</span></label>
+          <label class="option"><input type="checkbox" name="b6" value="They can be cheaper to buy at the start"><div class="custom-check"></div><span class="option-label">They can be cheaper to buy at the start</span></label>
+          <label class="option"><input type="checkbox" name="b6" value="There are no local factories making alternative materials"><div class="custom-check"></div><span class="option-label">There are no local factories making alternative materials</span></label>
+          <label class="option"><input type="checkbox" name="b6" value="Other"><div class="custom-check"></div><span class="option-label">Other</span></label>
+        </div>
+        <input type="text" class="form-input" name="b6_other" style="margin-top:10px" placeholder="If Other, please describe..." />
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SECTION C -->
+  <div class="section-card" data-section="c">
+    <div class="section-header">
+      <div class="section-icon icon-c">📊</div>
+      <div class="section-header-text">
+        <h2>Section C — Material Quality &amp; Cost</h2>
+        <p>For Professionals, Contractors &amp; Material Sellers. Residents / homeowners may skip this section.</p>
+      </div>
+    </div>
+    <div class="questions-wrap">
+
+      <div class="q-block">
+        <div class="q-label">Q1. How well do these materials perform in Sunyani's hot and rainy climate?</div>
+        <div class="q-hint">1 = Very poor | 2 = Poor | 3 = Average | 4 = Good | 5 = Excellent</div>
+        <div class="grid-wrap">
+          <table class="grid-table">
+            <thead>
+              <tr><th>Material</th><th>1<br><small>Very poor</small></th><th>2</th><th>3<br><small>Average</small></th><th>4</th><th>5<br><small>Excellent</small></th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Sandcrete / concrete blocks</td><td><input type="radio" class="grid-radio" name="c1_Sandcrete" value="1"></td><td><input type="radio" class="grid-radio" name="c1_Sandcrete" value="2"></td><td><input type="radio" class="grid-radio" name="c1_Sandcrete" value="3"></td><td><input type="radio" class="grid-radio" name="c1_Sandcrete" value="4"></td><td><input type="radio" class="grid-radio" name="c1_Sandcrete" value="5"></td></tr>
+              <tr><td>Stabilised Earth Blocks (SEB)</td><td><input type="radio" class="grid-radio" name="c1_SEB" value="1"></td><td><input type="radio" class="grid-radio" name="c1_SEB" value="2"></td><td><input type="radio" class="grid-radio" name="c1_SEB" value="3"></td><td><input type="radio" class="grid-radio" name="c1_SEB" value="4"></td><td><input type="radio" class="grid-radio" name="c1_SEB" value="5"></td></tr>
+              <tr><td>Laterite blocks</td><td><input type="radio" class="grid-radio" name="c1_Laterite" value="1"></td><td><input type="radio" class="grid-radio" name="c1_Laterite" value="2"></td><td><input type="radio" class="grid-radio" name="c1_Laterite" value="3"></td><td><input type="radio" class="grid-radio" name="c1_Laterite" value="4"></td><td><input type="radio" class="grid-radio" name="c1_Laterite" value="5"></td></tr>
+              <tr><td>Bamboo building elements</td><td><input type="radio" class="grid-radio" name="c1_Bamboo" value="1"></td><td><input type="radio" class="grid-radio" name="c1_Bamboo" value="2"></td><td><input type="radio" class="grid-radio" name="c1_Bamboo" value="3"></td><td><input type="radio" class="grid-radio" name="c1_Bamboo" value="4"></td><td><input type="radio" class="grid-radio" name="c1_Bamboo" value="5"></td></tr>
+              <tr><td>Soil–cement compressed blocks</td><td><input type="radio" class="grid-radio" name="c1_SoilCement" value="1"></td><td><input type="radio" class="grid-radio" name="c1_SoilCement" value="2"></td><td><input type="radio" class="grid-radio" name="c1_SoilCement" value="3"></td><td><input type="radio" class="grid-radio" name="c1_SoilCement" value="4"></td><td><input type="radio" class="grid-radio" name="c1_SoilCement" value="5"></td></tr>
+              <tr><td>Recycled concrete aggregate</td><td><input type="radio" class="grid-radio" name="c1_RecycledConcrete" value="1"></td><td><input type="radio" class="grid-radio" name="c1_RecycledConcrete" value="2"></td><td><input type="radio" class="grid-radio" name="c1_RecycledConcrete" value="3"></td><td><input type="radio" class="grid-radio" name="c1_RecycledConcrete" value="4"></td><td><input type="radio" class="grid-radio" name="c1_RecycledConcrete" value="5"></td></tr>
+              <tr><td>Corrugated metal roofing</td><td><input type="radio" class="grid-radio" name="c1_MetalRoofing" value="1"></td><td><input type="radio" class="grid-radio" name="c1_MetalRoofing" value="2"></td><td><input type="radio" class="grid-radio" name="c1_MetalRoofing" value="3"></td><td><input type="radio" class="grid-radio" name="c1_MetalRoofing" value="4"></td><td><input type="radio" class="grid-radio" name="c1_MetalRoofing" value="5"></td></tr>
+              <tr><td>Clay / concrete roofing tiles</td><td><input type="radio" class="grid-radio" name="c1_ClayTiles" value="1"></td><td><input type="radio" class="grid-radio" name="c1_ClayTiles" value="2"></td><td><input type="radio" class="grid-radio" name="c1_ClayTiles" value="3"></td><td><input type="radio" class="grid-radio" name="c1_ClayTiles" value="4"></td><td><input type="radio" class="grid-radio" name="c1_ClayTiles" value="5"></td></tr>
+              <tr><td>Reclaimed / recycled timber</td><td><input type="radio" class="grid-radio" name="c1_ReclaimedTimber" value="1"></td><td><input type="radio" class="grid-radio" name="c1_ReclaimedTimber" value="2"></td><td><input type="radio" class="grid-radio" name="c1_ReclaimedTimber" value="3"></td><td><input type="radio" class="grid-radio" name="c1_ReclaimedTimber" value="4"></td><td><input type="radio" class="grid-radio" name="c1_ReclaimedTimber" value="5"></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-label">Q2. How long-lasting (durable) are these materials under Sunyani's weather?</div>
+        <div class="q-hint">1 = Does not last | 3 = Average | 5 = Lasts very long</div>
+        <div class="grid-wrap">
+          <table class="grid-table">
+            <thead>
+              <tr><th>Material</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Sandcrete / concrete blocks</td><td><input type="radio" class="grid-radio" name="c2_Sandcrete" value="1"></td><td><input type="radio" class="grid-radio" name="c2_Sandcrete" value="2"></td><td><input type="radio" class="grid-radio" name="c2_Sandcrete" value="3"></td><td><input type="radio" class="grid-radio" name="c2_Sandcrete" value="4"></td><td><input type="radio" class="grid-radio" name="c2_Sandcrete" value="5"></td></tr>
+              <tr><td>Stabilised Earth Blocks (SEB)</td><td><input type="radio" class="grid-radio" name="c2_SEB" value="1"></td><td><input type="radio" class="grid-radio" name="c2_SEB" value="2"></td><td><input type="radio" class="grid-radio" name="c2_SEB" value="3"></td><td><input type="radio" class="grid-radio" name="c2_SEB" value="4"></td><td><input type="radio" class="grid-radio" name="c2_SEB" value="5"></td></tr>
+              <tr><td>Laterite blocks</td><td><input type="radio" class="grid-radio" name="c2_Laterite" value="1"></td><td><input type="radio" class="grid-radio" name="c2_Laterite" value="2"></td><td><input type="radio" class="grid-radio" name="c2_Laterite" value="3"></td><td><input type="radio" class="grid-radio" name="c2_Laterite" value="4"></td><td><input type="radio" class="grid-radio" name="c2_Laterite" value="5"></td></tr>
+              <tr><td>Bamboo (treated)</td><td><input type="radio" class="grid-radio" name="c2_Bamboo" value="1"></td><td><input type="radio" class="grid-radio" name="c2_Bamboo" value="2"></td><td><input type="radio" class="grid-radio" name="c2_Bamboo" value="3"></td><td><input type="radio" class="grid-radio" name="c2_Bamboo" value="4"></td><td><input type="radio" class="grid-radio" name="c2_Bamboo" value="5"></td></tr>
+              <tr><td>Recycled concrete aggregate</td><td><input type="radio" class="grid-radio" name="c2_RecycledConcrete" value="1"></td><td><input type="radio" class="grid-radio" name="c2_RecycledConcrete" value="2"></td><td><input type="radio" class="grid-radio" name="c2_RecycledConcrete" value="3"></td><td><input type="radio" class="grid-radio" name="c2_RecycledConcrete" value="4"></td><td><input type="radio" class="grid-radio" name="c2_RecycledConcrete" value="5"></td></tr>
+              <tr><td>Corrugated metal roofing</td><td><input type="radio" class="grid-radio" name="c2_MetalRoofing" value="1"></td><td><input type="radio" class="grid-radio" name="c2_MetalRoofing" value="2"></td><td><input type="radio" class="grid-radio" name="c2_MetalRoofing" value="3"></td><td><input type="radio" class="grid-radio" name="c2_MetalRoofing" value="4"></td><td><input type="radio" class="grid-radio" name="c2_MetalRoofing" value="5"></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-label">Q3. Please estimate the current prices of these materials in Sunyani (GHS)</div>
+        <div class="q-hint">Fill in what you know from recent experience or your own buying/selling prices</div>
+        <div class="grid-wrap">
+          <table class="price-table">
+            <thead>
+              <tr><th>Building Material</th><th>Estimated Cost (GHS)</th><th>Where to Buy / Notes</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Sandcrete block (6-inch)</td><td><input type="text" name="price_sandcrete6" placeholder="e.g. 8.00"></td><td><input type="text" name="notes_sandcrete6" placeholder="Supplier / notes"></td></tr>
+              <tr><td>Sandcrete block (9-inch)</td><td><input type="text" name="price_sandcrete9" placeholder="e.g. 12.00"></td><td><input type="text" name="notes_sandcrete9" placeholder="Supplier / notes"></td></tr>
+              <tr><td>Stabilised Earth Block (SEB)</td><td><input type="text" name="price_seb" placeholder="e.g. 5.00"></td><td><input type="text" name="notes_seb" placeholder="Supplier / notes"></td></tr>
+              <tr><td>Laterite block</td><td><input type="text" name="price_laterite" placeholder="e.g. 3.00"></td><td><input type="text" name="notes_laterite" placeholder="Supplier / notes"></td></tr>
+              <tr><td>Bamboo pole (treated, per piece)</td><td><input type="text" name="price_bamboo" placeholder=""></td><td><input type="text" name="notes_bamboo" placeholder=""></td></tr>
+              <tr><td>Corrugated metal roofing sheet</td><td><input type="text" name="price_metal" placeholder=""></td><td><input type="text" name="notes_metal" placeholder=""></td></tr>
+              <tr><td>Portland cement (50 kg bag)</td><td><input type="text" name="price_cement" placeholder=""></td><td><input type="text" name="notes_cement" placeholder=""></td></tr>
+              <tr><td>Recycled concrete aggregate (per tonne)</td><td><input type="text" name="price_recycled" placeholder=""></td><td><input type="text" name="notes_recycled" placeholder=""></td></tr>
+              <tr><td>Timber – hardwood (per m³)</td><td><input type="text" name="price_hardwood" placeholder=""></td><td><input type="text" name="notes_hardwood" placeholder=""></td></tr>
+              <tr><td>Reclaimed / recycled timber (per m³)</td><td><input type="text" name="price_reclaimed" placeholder=""></td><td><input type="text" name="notes_reclaimed" placeholder=""></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-label">Q4. Which material gives the BEST VALUE FOR MONEY for building walls in affordable housing in Sunyani?</div>
+        <div class="options-list" data-type="radio" data-id="c4_best_value">
+          <label class="option"><input type="radio" name="c4" value="Sandcrete / concrete blocks"><div class="custom-radio"></div><span class="option-label">Sandcrete / concrete blocks</span></label>
+          <label class="option"><input type="radio" name="c4" value="Stabilised Earth Blocks (SEB)"><div class="custom-radio"></div><span class="option-label">Stabilised Earth Blocks (SEB)</span></label>
+          <label class="option"><input type="radio" name="c4" value="Laterite blocks"><div class="custom-radio"></div><span class="option-label">Laterite blocks</span></label>
+          <label class="option"><input type="radio" name="c4" value="Bamboo composite panels"><div class="custom-radio"></div><span class="option-label">Bamboo composite panels</span></label>
+          <label class="option"><input type="radio" name="c4" value="Soil–cement compressed blocks"><div class="custom-radio"></div><span class="option-label">Soil–cement compressed blocks</span></label>
+          <label class="option"><input type="radio" name="c4" value="Recycled / reclaimed materials"><div class="custom-radio"></div><span class="option-label">Recycled / reclaimed materials</span></label>
+          <label class="option"><input type="radio" name="c4" value="Other"><div class="custom-radio"></div><span class="option-label">Other</span></label>
+        </div>
+        <textarea class="form-textarea" name="c4_explanation" style="margin-top:10px" placeholder="Briefly explain your choice..."></textarea>
+      </div>
+
+      <div class="q-block">
+        <div class="q-label">Q5. How well do these materials keep the inside of a house cool and comfortable?</div>
+        <div class="q-hint">1 = Very bad at keeping cool | 5 = Very good at keeping cool</div>
+        <div class="grid-wrap">
+          <table class="grid-table">
+            <thead>
+              <tr><th>Material</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Sandcrete / concrete blocks</td><td><input type="radio" class="grid-radio" name="c5_Sandcrete" value="1"></td><td><input type="radio" class="grid-radio" name="c5_Sandcrete" value="2"></td><td><input type="radio" class="grid-radio" name="c5_Sandcrete" value="3"></td><td><input type="radio" class="grid-radio" name="c5_Sandcrete" value="4"></td><td><input type="radio" class="grid-radio" name="c5_Sandcrete" value="5"></td></tr>
+              <tr><td>Stabilised Earth Blocks (SEB)</td><td><input type="radio" class="grid-radio" name="c5_SEB" value="1"></td><td><input type="radio" class="grid-radio" name="c5_SEB" value="2"></td><td><input type="radio" class="grid-radio" name="c5_SEB" value="3"></td><td><input type="radio" class="grid-radio" name="c5_SEB" value="4"></td><td><input type="radio" class="grid-radio" name="c5_SEB" value="5"></td></tr>
+              <tr><td>Laterite blocks</td><td><input type="radio" class="grid-radio" name="c5_Laterite" value="1"></td><td><input type="radio" class="grid-radio" name="c5_Laterite" value="2"></td><td><input type="radio" class="grid-radio" name="c5_Laterite" value="3"></td><td><input type="radio" class="grid-radio" name="c5_Laterite" value="4"></td><td><input type="radio" class="grid-radio" name="c5_Laterite" value="5"></td></tr>
+              <tr><td>Corrugated metal roofing</td><td><input type="radio" class="grid-radio" name="c5_MetalRoofing" value="1"></td><td><input type="radio" class="grid-radio" name="c5_MetalRoofing" value="2"></td><td><input type="radio" class="grid-radio" name="c5_MetalRoofing" value="3"></td><td><input type="radio" class="grid-radio" name="c5_MetalRoofing" value="4"></td><td><input type="radio" class="grid-radio" name="c5_MetalRoofing" value="5"></td></tr>
+              <tr><td>Clay / concrete tiles</td><td><input type="radio" class="grid-radio" name="c5_ClayTiles" value="1"></td><td><input type="radio" class="grid-radio" name="c5_ClayTiles" value="2"></td><td><input type="radio" class="grid-radio" name="c5_ClayTiles" value="3"></td><td><input type="radio" class="grid-radio" name="c5_ClayTiles" value="4"></td><td><input type="radio" class="grid-radio" name="c5_ClayTiles" value="5"></td></tr>
+              <tr><td>Bamboo wall panels</td><td><input type="radio" class="grid-radio" name="c5_Bamboo" value="1"></td><td><input type="radio" class="grid-radio" name="c5_Bamboo" value="2"></td><td><input type="radio" class="grid-radio" name="c5_Bamboo" value="3"></td><td><input type="radio" class="grid-radio" name="c5_Bamboo" value="4"></td><td><input type="radio" class="grid-radio" name="c5_Bamboo" value="5"></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-label">Q6. How often would each material need major repairs under Sunyani's conditions?</div>
+        <div class="q-hint">1 = Every year | 3 = Every 4–6 years | 5 = Only after 10+ years</div>
+        <div class="grid-wrap">
+          <table class="grid-table">
+            <thead>
+              <tr><th>Material</th><th>1<br><small>Yearly</small></th><th>2<br><small>2–3 yrs</small></th><th>3<br><small>4–6 yrs</small></th><th>4<br><small>7–10 yrs</small></th><th>5<br><small>10+ yrs</small></th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Sandcrete / concrete blocks</td><td><input type="radio" class="grid-radio" name="c6_Sandcrete" value="1"></td><td><input type="radio" class="grid-radio" name="c6_Sandcrete" value="2"></td><td><input type="radio" class="grid-radio" name="c6_Sandcrete" value="3"></td><td><input type="radio" class="grid-radio" name="c6_Sandcrete" value="4"></td><td><input type="radio" class="grid-radio" name="c6_Sandcrete" value="5"></td></tr>
+              <tr><td>Stabilised Earth Blocks (SEB)</td><td><input type="radio" class="grid-radio" name="c6_SEB" value="1"></td><td><input type="radio" class="grid-radio" name="c6_SEB" value="2"></td><td><input type="radio" class="grid-radio" name="c6_SEB" value="3"></td><td><input type="radio" class="grid-radio" name="c6_SEB" value="4"></td><td><input type="radio" class="grid-radio" name="c6_SEB" value="5"></td></tr>
+              <tr><td>Laterite blocks</td><td><input type="radio" class="grid-radio" name="c6_Laterite" value="1"></td><td><input type="radio" class="grid-radio" name="c6_Laterite" value="2"></td><td><input type="radio" class="grid-radio" name="c6_Laterite" value="3"></td><td><input type="radio" class="grid-radio" name="c6_Laterite" value="4"></td><td><input type="radio" class="grid-radio" name="c6_Laterite" value="5"></td></tr>
+              <tr><td>Bamboo (treated)</td><td><input type="radio" class="grid-radio" name="c6_Bamboo" value="1"></td><td><input type="radio" class="grid-radio" name="c6_Bamboo" value="2"></td><td><input type="radio" class="grid-radio" name="c6_Bamboo" value="3"></td><td><input type="radio" class="grid-radio" name="c6_Bamboo" value="4"></td><td><input type="radio" class="grid-radio" name="c6_Bamboo" value="5"></td></tr>
+              <tr><td>Corrugated metal roofing</td><td><input type="radio" class="grid-radio" name="c6_MetalRoofing" value="1"></td><td><input type="radio" class="grid-radio" name="c6_MetalRoofing" value="2"></td><td><input type="radio" class="grid-radio" name="c6_MetalRoofing" value="3"></td><td><input type="radio" class="grid-radio" name="c6_MetalRoofing" value="4"></td><td><input type="radio" class="grid-radio" name="c6_MetalRoofing" value="5"></td></tr>
+              <tr><td>Reclaimed timber</td><td><input type="radio" class="grid-radio" name="c6_ReclaimedTimber" value="1"></td><td><input type="radio" class="grid-radio" name="c6_ReclaimedTimber" value="2"></td><td><input type="radio" class="grid-radio" name="c6_ReclaimedTimber" value="3"></td><td><input type="radio" class="grid-radio" name="c6_ReclaimedTimber" value="4"></td><td><input type="radio" class="grid-radio" name="c6_ReclaimedTimber" value="5"></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="q-block">
+        <div class="q-label">Q7. What are the BIGGEST REASONS why alternative local materials are not widely used in Sunyani?</div>
+        <div class="q-hint">Rank your top three: assign 1 (most important), 2, or 3. Leave others blank.</div>
+        <div class="rank-list">
+          <div class="rank-item"><div class="rank-badge">?</div><span class="rank-item-label">People and clients do not know about them</span><select class="rank-select" name="c7_awareness"><option value="">–</option><option value="1">1 – Most important</option><option value="2">2</option><option value="3">3</option></select></div>
+          <div class="rank-item"><div class="rank-badge">?</div><span class="rank-item-label">There are no factories producing them locally</span><select class="rank-select" name="c7_no_factories"><option value="">–</option><option value="1">1 – Most important</option><option value="2">2</option><option value="3">3</option></select></div>
+          <div class="rank-item"><div class="rank-badge">?</div><span class="rank-item-label">Builders have not been trained to use them</span><select class="rank-select" name="c7_no_training"><option value="">–</option><option value="1">1 – Most important</option><option value="2">2</option><option value="3">3</option></select></div>
+          <div class="rank-item"><div class="rank-badge">?</div><span class="rank-item-label">Government rules or building codes do not allow them easily</span><select class="rank-select" name="c7_codes"><option value="">–</option><option value="1">1 – Most important</option><option value="2">2</option><option value="3">3</option></select></div>
+          <div class="rank-item"><div class="rank-badge">?</div><span class="rank-item-label">People think they look cheap or low quality</span><select class="rank-select" name="c7_perception"><option value="">–</option><option value="1">1 – Most important</option><option value="2">2</option><option value="3">3</option></select></div>
+          <div class="rank-item"><div class="rank-badge">?</div><span class="rank-item-label">Their quality or supply is not consistent</span><select class="rank-select" name="c7_inconsistency"><option value="">–</option><option value="1">1 – Most important</option><option value="2">2</option><option value="3">3</option></select></div>
+          <div class="rank-item"><div class="rank-badge">?</div><span class="rank-item-label">It costs more to hire skilled workers to build with them</span><select class="rank-select" name="c7_labour_cost"><option value="">–</option><option value="1">1 – Most important</option><option value="2">2</option><option value="3">3</option></select></div>
+        </div>
+        <input type="text" class="form-input" name="c7_other" style="margin-top:12px" placeholder="Any other barrier not listed above?" />
+      </div>
+
+      <div class="q-block">
+        <div class="q-label">Q8. In the last five years, have you used or recommended any local alternative building material for a housing project in Sunyani?</div>
+        <div class="options-list" data-type="radio" data-id="c8_used_local">
+          <label class="option"><input type="radio" name="c8" value="Yes"><div class="custom-radio"></div><span class="option-label">Yes</span></label>
+          <label class="option"><input type="radio" name="c8" value="No"><div class="custom-radio"></div><span class="option-label">No</span></label>
+        </div>
+        <textarea class="form-textarea" name="c8_details" style="margin-top:10px" placeholder="If Yes — which material(s) did you use, and what was the outcome?"></textarea>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SECTION D -->
+  <div class="section-card" data-section="d">
+    <div class="section-header">
+      <div class="section-icon icon-d">💬</div>
+      <div class="section-header-text">
+        <h2>Additional Comments &amp; Respondent Details</h2>
+        <p>Optional — all fields in this section are voluntary.</p>
+      </div>
+    </div>
+    <div class="questions-wrap">
+      <div class="q-block">
+        <div class="q-label">Any other thoughts about building materials, costs, or housing in Sunyani?</div>
+        <textarea class="form-textarea" name="d_comments" placeholder="Share your thoughts, experiences, or recommendations..."></textarea>
+      </div>
+      <div class="q-block">
+        <div class="q-label">Name (with title, e.g. Mr., Engr., Arch.)</div>
+        <input type="text" class="form-input" name="d_name" placeholder="Optional" />
+      </div>
+      <div class="q-block">
+        <div class="q-label">Contact / Phone number</div>
+        <input type="text" class="form-input" name="d_phone" placeholder="Optional" />
+      </div>
+    </div>
+  </div>
+
+  <!-- SUBMIT -->
+  <div class="submit-area" id="submitArea">
+    <button class="submit-btn" id="submitBtn" onclick="submitForm()">Submit My Responses →</button>
+    <p class="submit-note">Your responses are confidential and used only for academic research.</p>
+  </div>
+
+  <!-- THANK YOU -->
+  <div class="thankyou" id="thankyou">
+    <div class="ty-icon">🎉</div>
+    <h2>Thank You So Much!</h2>
+    <p>Your expert knowledge will help shape better, more affordable, and more resilient homes in Sunyani. This research would not be possible without professionals like you.</p>
+    <div class="ty-researcher">
+      <strong>Amoako Gideon Marfo</strong>
+      <span>KNUST Department of Architecture | Tel: 0535169313</span>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// ── Option interactivity ──
+document.querySelectorAll('.options-list').forEach(function(list) {
+  var type = list.dataset.type;
+  list.querySelectorAll('.option').forEach(function(opt) {
+    var input = opt.querySelector('input');
+    input.addEventListener('change', function() {
+      if (type === 'radio') {
+        list.querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
+        opt.classList.add('selected');
+      } else {
+        opt.classList.toggle('selected', input.checked);
+      }
+      updateProgress();
+    });
+  });
+});
+
+// ── Progress ──
+function updateProgress() {
+  var total = document.querySelectorAll('[data-type="radio"]').length;
+  var answered = 0;
+  document.querySelectorAll('[data-type="radio"]').forEach(function(list) {
+    if (list.querySelector('.option.selected')) answered++;
+  });
+  var pct = Math.round((answered / total) * 100);
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressPct').textContent = pct + '%';
+}
+
+// ── Scroll reveal ──
+var observer = new IntersectionObserver(function(entries) {
+  entries.forEach(function(e) {
+    if (e.isIntersecting) e.target.classList.add('visible');
+  });
+}, { threshold: 0.08 });
+document.querySelectorAll('.section-card').forEach(function(el) { observer.observe(el); });
+
+// ── Rank badge update ──
+document.querySelectorAll('.rank-select').forEach(function(sel) {
+  sel.addEventListener('change', function() {
+    var badge = sel.closest('.rank-item').querySelector('.rank-badge');
+    var val = sel.value;
+    badge.textContent = val ? val : '?';
+    badge.style.background = val ? 'var(--clay)' : '#f0ebe3';
+    badge.style.color = val ? 'white' : 'var(--mid)';
+  });
+});
+
+// ── Submit to Formspree ──
+async function submitForm() {
+  const data = {};
+
+  // Radio & checkbox selections
+  document.querySelectorAll('.options-list').forEach(function(list) {
+    var id = list.dataset.id;
+    if (!id) return;
+    if (list.dataset.type === 'radio') {
+      var sel = list.querySelector('.option.selected input');
+      data[id] = sel ? sel.value : '';
+    } else {
+      data[id] = [...list.querySelectorAll('.option.selected input')]
+        .map(i => i.value).join(', ');
+    }
+  });
+
+  // Named text inputs & textareas
+  document.querySelectorAll('.form-input[name], .form-textarea[name]').forEach(function(el) {
+    if (el.value.trim()) data[el.name] = el.value.trim();
+  });
+
+  // Price table inputs
+  document.querySelectorAll('.price-table input[name]').forEach(function(el) {
+    if (el.value.trim()) data[el.name] = el.value.trim();
+  });
+
+  // Rating grids
+  document.querySelectorAll('.grid-table input[type=radio][name]').forEach(function(el) {
+    if (el.checked) data[el.name] = el.value;
+  });
+
+  // Rank selects
+  document.querySelectorAll('.rank-select[name]').forEach(function(sel) {
+    if (sel.value) data[sel.name] = sel.value;
+  });
+
+  // Send
+  var btn = document.getElementById('submitBtn');
+  btn.textContent = 'Submitting...';
+  btn.disabled = true;
+
+  try {
+    var res = await fetch('https://formspree.io/f/xojrpddo', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    });
+
+    if (res.ok) {
+      document.getElementById('submitArea').style.display = 'none';
+      document.querySelectorAll('.section-card').forEach(function(el) { el.style.display = 'none'; });
+      document.getElementById('thankyou').classList.add('show');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else {
+      alert('Something went wrong. Please try again.');
+      btn.textContent = 'Submit My Responses →';
+      btn.disabled = false;
+    }
+  } catch(e) {
+    alert('Network error. Please check your internet connection and try again.');
+    btn.textContent = 'Submit My Responses →';
+    btn.disabled = false;
+  }
+}
+</script>
+</body>
+</html>
